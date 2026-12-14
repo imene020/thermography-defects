@@ -13,7 +13,7 @@ Active (pulsed) infrared thermography inspects composite parts by flashing the s
 
 ![Pipeline on one test specimen](results/pipeline.png)
 
-## Results (`python run_all.py`; 120 training and 40 test specimens, 1–4 delaminations at 0.4–3.2 mm, strong noise and uneven heating)
+## Results (120 training and 40 test specimens, 1–4 delaminations at 0.4–3.2 mm, strong noise and uneven heating)
 
 **Signal quality** (best frame or component, mean SNR over test specimens):
 
@@ -48,15 +48,15 @@ Defect 3 (major): area 46.8 mm², centred at (20.1, 13.6) mm, at an estimated de
 - Severity thresholds are illustrative, not from a standard.
 - Next: zero-shot localisation with a vision-language model on the latent images, then let it write the report under the same grounding check; uncertainty on depth estimates; defect-type classification.
 
-## Run it
+## Reproducing the results
 
 ```bash
 pip install -r requirements.txt
-pytest -q            # 6 tests: physics limits, contrast timing, TSR gain, depth calibration, grounding check
-python run_all.py    # full study (~7 min on 2 CPU cores); --quick for ~2 min
+pytest -q
+python run_all.py
 ```
 
-Code: `thermoinspect/simulate.py`, `features.py` (TSR, PCT, SNR), `models.py` (masked autoencoder, U-Net), `depth.py`, `report.py`.
+The full study takes about 7 minutes on a CPU (`--quick` runs a smaller version in about 2). The code is split into `thermoinspect/simulate.py`, `features.py` (TSR, PCT, SNR), `models.py` (masked autoencoder, U-Net), `depth.py` and `report.py`.
 
 ## Author
 
